@@ -1,0 +1,59 @@
+{
+  "name": "n8n-nodes-http-login-auth",
+  "version": "0.1.0",
+  "description": "n8n custom credential that logs into a service and attaches Bearer token or Cookie headers to HTTP Request nodes",
+  "keywords": [
+    "n8n-community-node-package",
+    "http",
+    "authentication",
+    "bearer",
+    "cookie",
+    "login"
+  ],
+  "license": "MIT",
+  "homepage": "",
+  "author": {
+    "name": "Tiến Hồ",
+    "email": "tienanhemho@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tienanhemho/n8n-nodes-http-login-auth"
+  },
+  "engines": {
+    "node": ">=18.10",
+    "pnpm": ">=9.1"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && gulp build:icons",
+    "dev": "tsc --watch",
+    "format": "prettier credentials --write",
+    "lint": "eslint credentials package.json",
+    "lintfix": "eslint credentials package.json --fix",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.tsbuildinfo"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/HttpLoginAuthApi.credentials.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@typescript-eslint/parser": "^7.15.0",
+    "eslint": "^8.56.0",
+    "eslint-plugin-n8n-nodes-base": "^1.16.1",
+    "gulp": "^4.0.2",
+    "n8n-workflow": "*",
+    "prettier": "^3.3.2",
+    "typescript": "^5.5.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
