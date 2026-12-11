@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-http-login-auth",
-  "version": "0.1.0",
-  "description": "n8n custom credential that logs into a service and attaches Bearer token or Cookie headers to HTTP Request nodes",
+  "version": "0.2.0",
+  "description": "n8n community node & credential that logs into a service and attaches Bearer token, Cookie, or CSRF headers to HTTP requests",
   "keywords": [
     "n8n-community-node-package",
     "http",
@@ -28,9 +28,9 @@
   "scripts": {
     "build": "tsc && gulp build:icons",
     "dev": "tsc --watch",
-    "format": "prettier credentials --write",
-    "lint": "eslint credentials package.json",
-    "lintfix": "eslint credentials package.json --fix",
+    "format": "prettier nodes credentials --write",
+    "lint": "eslint nodes credentials package.json",
+    "lintfix": "eslint nodes credentials package.json --fix",
     "prepublishOnly": "npm run build"
   },
   "files": [
@@ -41,6 +41,9 @@
     "n8nNodesApiVersion": 1,
     "credentials": [
       "dist/credentials/HttpLoginAuthApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/HttpLoginAuth/HttpLoginAuth.node.js"
     ]
   },
   "devDependencies": {

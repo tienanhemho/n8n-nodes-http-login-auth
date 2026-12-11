@@ -1,12 +1,15 @@
 # n8n-nodes-http-login-auth
 
-n8n community credential package that logs into an HTTP service and automatically attaches **Bearer / Token** (header or query parameter), **Cookie**, or **Cookie + CSRF Token** credentials to n8n **HTTP Request** nodes.
+n8n community node & credential package that logs into an HTTP service and automatically attaches **Bearer / Token** (header or query parameter), **Cookie**, or **Cookie + CSRF Token** credentials to n8n **HTTP Request** nodes.
 
-## Credentials
+## Included
 
-- **HTTP Login Auth API** (`httpLoginAuthApi`)
+- **Credential**: **HTTP Login Auth API** (`httpLoginAuthApi`)
+- **Node**: **HTTP Login Auth** (`httpLoginAuth`)
+  - **Get Auth Credentials**: Performs login and outputs `{ headers, qs, expiresAt }` directly so you can reuse the Cookie / Bearer token in any other node (WebSocket, Code, GraphQL, etc.).
+  - **Make Authenticated Request**: Sends an HTTP request authenticated with your `HTTP Login Auth API` credential.
 
-## Features
+## Credential Features
 
 - **Masked Secret Variables**: Store `Username`, `Password`, and `Extra Secret Token` masked in the UI and interpolate them safely via `{{username}}`, `{{password}}`, `{{secretToken}}`, and `{{csrfToken}}` inside Login Body, Headers, or Endpoint.
 - **2-Step Login (Pre-Login Step)**: Optionally call a `GET` endpoint (such as `/sanctum/csrf-cookie` or a login page) first to capture initial cookies and extract a CSRF token from cookie (with URL-decode), header, JSON path, or HTML regex.
