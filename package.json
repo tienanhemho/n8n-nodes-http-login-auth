@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-http-login-auth",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "n8n community node & credential that logs into a service and attaches Bearer token, Cookie, or CSRF headers to HTTP requests",
   "keywords": [
     "n8n-community-node-package",

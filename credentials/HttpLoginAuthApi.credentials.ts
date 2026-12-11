@@ -1,5 +1,6 @@
 import { ApplicationError } from 'n8n-workflow';
 import type {
+	IAuthenticate,
 	ICredentialType,
 	INodeProperties,
 	IHttpRequestOptions,
@@ -33,6 +34,11 @@ const REDIRECT_STATUS_CODES = new Set([301, 302, 303, 307, 308]);
 export class HttpLoginAuthApi implements ICredentialType {
 	name = 'httpLoginAuthApi';
 	displayName = 'HTTP Login Auth API';
+	httpRequestNode = {
+		name: 'HTTP Login Auth',
+		docsUrl: 'https://github.com/tienanhemho/n8n-nodes-http-login-auth',
+		apiBaseUrlPlaceholder: 'https://example.com/api/',
+	};
 	properties: INodeProperties[] = [
 		{
 			displayName: 'Auth Payload (Internal)',
@@ -933,38 +939,51 @@ export class HttpLoginAuthApi implements ICredentialType {
 		return result;
 	}
 
-	async authenticate(
-		credentials: ICredentialDataDecryptedObject,
-		requestOptions: IHttpRequestOptions,
-	): Promise<IHttpRequestOptions> {
-		const rawPayload = credentials.authPayload as string | undefined;
-		if (!rawPayload) {
+	// Own property with toJSON so n8n serializes `authenticate` into types/credentials.json
+	// (required for Predefined Credential Type / has:authenticate dropdown in HTTP Request & Websockets Node)
+	// while still executing as a custom async authenticate function on the backend.
+	authenticate: IAuthenticate = Object.assign(
+		async (
+			credentials: ICredentialDataDecryptedObject,
+			requestOptions: IHttpRequestOptions,
+		): Promise<IHttpRequestOptions> => {
+			const rawPayload = credentials.authPayload as string | undefined;
+			if (!rawPayload) {
+				return requestOptions;
+			}
+
+			let payload: IAuthPayload;
+			try {
+				payload = JSON.parse(rawPayload) as IAuthPayload;
+			} catch {
+				return requestOptions;
+			}
+
+			if (payload.headers && Object.keys(payload.headers).length > 0) {
+				requestOptions.headers = {
+					...(requestOptions.headers || {}),
+					...payload.headers,
+				};
+			}
+
+			if (payload.qs && Object.keys(payload.qs).length > 0) {
+				requestOptions.qs = {
+					...(requestOptions.qs || {}),
+					...payload.qs,
+				};
+			}
+
 			return requestOptions;
-		}
-
-		let payload: IAuthPayload;
-		try {
-			payload = JSON.parse(rawPayload) as IAuthPayload;
-		} catch {
-			return requestOptions;
-		}
-
-		if (payload.headers && Object.keys(payload.headers).length > 0) {
-			requestOptions.headers = {
-				...(requestOptions.headers || {}),
-				...payload.headers,
-			};
-		}
-
-		if (payload.qs && Object.keys(payload.qs).length > 0) {
-			requestOptions.qs = {
-				...(requestOptions.qs || {}),
-				...payload.qs,
-			};
-		}
-
-		return requestOptions;
-	}
+		},
+		{
+			toJSON() {
+				return {
+					type: 'generic',
+					properties: {},
+				};
+			},
+		},
+	);
 
 	test: ICredentialTestRequest = {
 		request: {
